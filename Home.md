@@ -20,12 +20,12 @@ Imager | adc | X | X | X
 IFS | detector | X | |  
  | scale | X | |  
  | spectral-res | X | |  
-SC | cryotemp | X | | X 
- | pressure | X | | X  
- | window-heater | X | | X 
-EL | ambient-temp | X | | X 
- | cabinet-env | X | | X 
- | power | X | | X 
+SC | cryotemp | X | - | X 
+ | pressure | X | - | X  
+ | window-heater | X | - | X 
+EL | ambient-temp | X | - | X 
+ | cabinet-env | X | - | X 
+ | power | X | - | X 
 ICI | IS | | |  
  | irisgui | | |  
 DRS | drs | | |  
