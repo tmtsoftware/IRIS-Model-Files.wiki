@@ -14,7 +14,7 @@ CSRO | csro | X | | X
 Imager | adc | X | X | X
  | coldstop | X | X | X
  | detector | X | X | X
- | filter |  | X | X
+ | filter |X | X | X
  | odgw |  | X | X
  | pupilview | X | X | X
 IFS | detector | X | |  
