@@ -1,6 +1,8 @@
-Welcome to the IRIS-Model-Files wiki!
+# Welcome to the IRIS-Model-Files wiki!
 
+This repository is an IRIS team clone of the IRIS subsystem model files. Modifications should be approved internally via pull requests within this clone. Once completed, pull requests to the upstream TMT repository are used to release changes. For details of the branch structure and workflow, see [development workflow](#development-workflow)
 
+## Current status of IRIS component model files
 Here is the latest model file status.  Please feel free to improve this table.
 
  Subsystem | Assembly | publish | subscribe | command 
@@ -30,3 +32,81 @@ ICI | IS | | |
  | irisgui | | |  
 DRS | drs | | |  
 
+## development workflow
+
+The **master** branch of this repository is intended to track the **master** branch of the corresponding upstream TMT repository. New work should generally occur in branches off of master. To facilitate internal team review, pull requests should be issued *one at a time* to the **staging-master** branch. Once accepted by the team, pull requests are issued to the upstream TMT repository from this branch.
+
+### initial setup of local working clone
+
+Clone from the IRIS fork of the repository (contact Chris in order to obtain write access), and set the TMT clone as as an upstream remote:
+```
+$ git clone git@github.com:chrisaj5/IRIS-Model-Files.git
+$ cd IRIS=Model-Files
+$ git remote add upstream https://github.com/tmt-icd/IRIS-Model-Files.git
+$ git remote -v
+origin	git@github.com:chrisaj5/IRIS-Model-Files.git (fetch)
+origin	git@github.com:chrisaj5/IRIS-Model-Files.git (push)
+upstream	https://github.com/tmt-icd/IRIS-Model-Files.git (fetch)
+upstream	https://github.com/tmt-icd/IRIS-Model-Files.git (push)
+```
+
+### create a branch for new work
+
+Pull in any recent updates from the **master** branch at TMT into the local **master**, and create the branch:
+```
+$ git fetch upstream
+$ git checkout master
+$ git merge upstream/master
+$ git checkout -b newfeature
+```
+
+### issue a pull request for internal review
+
+First, check for any new upstream changes to the **master** branch at TMT and merge them into our **newfeature** branch (assuming that's the one we are currently working on). Doing this step now will make the pull request to TMT go smoother as we will be able to catch/rectify merge conflicts earl:
+
+```
+$ git fetch upstream
+$ git merge upstream/master
+```
+
+Then, our local **newfeature** branch must be pushed to the IRIS (origin) repository:
+```
+$ git push -u origin newfeature
+```
+
+You should now be able to locate the branch on GitHub from the [main repository page](https://github.com/chrisaj5/IRIS-Model-Files) in the branch pull-down menu near the top left. Next, click on "New Pull Request" beside it. You need to set up the correct source and recipient branches for the pull request. Change **base fork** to our fork, **chrisaj5/IRIS-Model-Files**. It will now show two pull-down menus for the recipient (base) and source (compare) branches. The base branch should be set to **staging-master**, and the compare branch should be the **newfeature** branch.
+
+When you create the pull request, follow these guidelines for the description:
+
+* Provide a brief but meaningful description of the changes.
+
+* Indicate which people and/or components are affected by the changes to flag who should be signing-off on the changes before we sent them to TMT.
+
+* If an external subsystem is involved, there should be a parallel pull request in the relevant subsystem model repository. If this is the case, include a hyperlink to that pull request (ideally, reviewers should consider both pull requests simultaneously).
+
+If, in the process of the review, further changes in the branch are required, they may simply be added to the **newfeature** branch. Once pushed to the team copy of the repository, new commits will automatically appear in the pull request:
+
+```
+$ git add [changed files]
+$ git commit -m "Responding to review comments from janedoe"
+$ git push
+```
+
+### issue a pull request to TMT
+
+When the review is complete, issue a pull request from the IRIS **staging-master** branch to the TMT **master** branch. Again, navigate to [main repository page](https://github.com/chrisaj5/IRIS-Model-Files) and click on "New Pull Request". Ensure that base fork and base are set to **tmt-icd/IRIS-Model-Files** and **master**, and head fork/compare are set to **chrisaj5/IRIS-Model-Files** and **staging-master**. Again, provide succinct and useful information to help TMT assess our proposed changes.
+
+Once TMT accepts the pull request, the following are probably good ideas:
+
+* Update the IRIS team clone **master** branch to match TMT (though not really necessary since we merge in changes from TMT **master** both prior to initial creation of the feature branch, as well as part of the pull request procedure described above):
+```
+$ git fetch upstream
+$ git checkout master
+$ git merge upstream/master
+$ git push
+```
+* Delete the **newfeature** branch in the team copy of the repo to minimize clutter. Navigate to the [main repository page](https://github.com/chrisaj5/IRIS-Model-Files). Near the top is a horizontal bar with the following links: "# commits", "# branches", "# releases", and "# contributors". Click on "# branches", locate **newfeature**, and then click on the garbage can icon to its right.
+* If you also wish to delete the branch in your local clone:
+```
+$ git branch -D newfeature
+```
