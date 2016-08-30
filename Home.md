@@ -41,7 +41,7 @@ The **master** branch of this repository is intended to track the **master** bra
 Clone from the IRIS fork of the repository (contact Chris in order to obtain write access), and set the TMT clone as as an upstream remote:
 ```
 $ git clone git@github.com:chrisaj5/IRIS-Model-Files.git
-$ cd IRIS=Model-Files
+$ cd IRIS-Model-Files
 $ git remote add upstream https://github.com/tmt-icd/IRIS-Model-Files.git
 $ git remote -v
 origin	git@github.com:chrisaj5/IRIS-Model-Files.git (fetch)
