@@ -19,16 +19,16 @@ Imager | adc | X | X | X
  | filter |X | X | X
  | odgw |  | X | X
  | pupilview | X | X | X
-IFS | detector | X | |  
- | scale | X | |  
- | spectral-res | X | |  
+IFS | detector | X | - | X 
+ | scale | X | - | X 
+ | spectral-res | X | - | X 
 SC | cryotemp | X | - | X 
  | pressure | X | - | X  
  | window-heater | X | - | X 
 EL | ambient-temp | X | - | X 
  | cabinet-env | X | - | X 
  | power | X | - | X 
-ICI | IS | | |  
+ICI | IS | X | X | X 
  | irisgui | | |  
 DRS | drs | | |  
 
