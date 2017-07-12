@@ -8,28 +8,28 @@ Here is the latest model file status.  Please feel free to improve this table.
  Subsystem | Assembly | publish | subscribe | command 
 ---|---|:---:|:---:|:---:
 CSRO | csro | X | | X
- | csro-env | X | X | X
- | oiwfs-adc | X | X | X
- | oiwfs-detector |  |  | X
- | oiwfs-poa |  | X | X
- | roator  | X | X | X
+CSRO | csro-env | X | X | X
+CSRO | oiwfs-adc | X | X | X
+CSRO | oiwfs-detector |  |  | X
+CSRO | oiwfs-poa |  | X | X
+CSRO | rotator  | X | X | X
 Imager | adc | X | X | X
- | coldstop | X | X | X
- | detector | X | X | X
- | filter |X | X | X
- | odgw |  | X | X
- | pupilview | X | X | X
+Imager | coldstop | X | X | X
+Imager | detector | X | X | X
+Imager | filter |X | X | X
+Imager | odgw |  | X | X
+Imager | pupilview | X | X | X
 IFS | detector | X | - | X 
- | scale | X | - | X 
- | spectral-res | X | - | X 
+IFS | scale | X | - | X 
+IFS | spectral-res | X | - | X 
 SC | cryotemp | X | - | X 
- | pressure | X | - | X  
- | window-heater | X | - | X 
+SC | pressure | X | - | X  
+SC | window-heater | X | - | X 
 EL | ambient-temp | X | - | X 
- | cabinet-env | X | - | X 
- | power | X | - | X 
+EL | cabinet-env | X | - | X 
+EL | power | X | - | X 
 ICI | IS | X | X | X 
- | irisgui | | |  
+ICI | irisgui | | |  
 DRS | drs | | |  
 
 ## development workflow
@@ -38,7 +38,7 @@ The **master** branch of this repository is intended to track the **master** bra
 
 ### initial setup of local working clone
 
-Clone from the IRIS fork of the repository (contact Chris in order to obtain write access), and set the TMT clone as as an upstream remote:
+Clone from the IRIS fork of the repository (you will need access to the IRIS team of the tmtsoftware GitHub organization), and set the TMT clone as as an upstream remote:
 ```
 $ git clone git@github.com:tmtsoftware/IRIS-Model-Files.git
 $ cd IRIS-Model-Files
@@ -62,7 +62,7 @@ $ git checkout -b newfeature
 
 ### issue a pull request for internal review
 
-First, check for any new upstream changes to the **master** branch at TMT and merge them into our **newfeature** branch (assuming that's the one we are currently working on). Doing this step now will make the pull request to TMT go smoother as we will be able to catch/rectify merge conflicts earl:
+First, check for any new upstream changes to the **master** branch at TMT and merge them into our **newfeature** branch (assuming that's the one we are currently working on). Doing this step now will make the pull request to TMT go smoother as we will be able to catch/rectify merge conflicts early:
 
 ```
 $ git fetch upstream
@@ -74,7 +74,7 @@ Then, our local **newfeature** branch must be pushed to the IRIS (origin) reposi
 $ git push -u origin newfeature
 ```
 
-You should now be able to locate the branch on GitHub from the [main repository page](https://github.com/chrisaj5/IRIS-Model-Files) in the branch pull-down menu near the top left. Next, click on "New Pull Request" beside it. You need to set up the correct source and recipient branches for the pull request. Change **base fork** to our fork, **chrisaj5/IRIS-Model-Files**. It will now show two pull-down menus for the recipient (base) and source (compare) branches. The base branch should be set to **staging-master**, and the compare branch should be the **newfeature** branch.
+You should now be able to locate the branch on GitHub from the [main repository page](https://github.com/tmtsoftware/IRIS-Model-Files) in the branch pull-down menu near the top left. Next, click on "New Pull Request" beside it. You need to set up the correct source and recipient branches for the pull request. Change **base fork** to our fork, **tmtsoftware/IRIS-Model-Files**. It will now show two pull-down menus for the recipient (base) and source (compare) branches. The base branch should be set to **staging-master**, and the compare branch should be the **newfeature** branch.
 
 When you create the pull request, follow these guidelines for the description:
 
@@ -94,9 +94,11 @@ $ git push
 
 ### issue a pull request to TMT
 
-When the review is complete, issue a pull request from the IRIS **staging-master** branch to the TMT **master** branch. Again, navigate to [main repository page](https://github.com/chrisaj5/IRIS-Model-Files) and click on "New Pull Request". Ensure that base fork and base are set to **tmt-icd/IRIS-Model-Files** and **master**, and head fork/compare are set to **chrisaj5/IRIS-Model-Files** and **staging-master**. Again, provide succinct and useful information to help TMT assess our proposed changes.
+When the review is complete, issue a pull request from the IRIS **staging-master** branch to the TMT **master** branch. Again, navigate to [main repository page](https://github.com/tmtsoftware/IRIS-Model-Files) and click on "New Pull Request". Ensure that base fork and base are set to **tmt-icd/IRIS-Model-Files** and **master**, and head fork/compare are set to **tmtsoftware/IRIS-Model-Files** and **staging-master**. Again, provide succinct and useful information to help assess our proposed changes.
 
-Once TMT accepts the pull request, the following are probably good ideas:
+Since we have write access, we should accept the pull request ourselves (later TMT has a separate process to publish changes to their own private repository).
+
+Once accepted, the following are probably good ideas:
 
 * Update the IRIS team clone **master** branch to match TMT (though not really necessary since we merge in changes from TMT **master** both prior to initial creation of the feature branch, as well as part of the pull request procedure described above):
 ```
@@ -105,7 +107,7 @@ $ git checkout master
 $ git merge upstream/master
 $ git push
 ```
-* Delete the **newfeature** branch in the team copy of the repo to minimize clutter. Navigate to the [main repository page](https://github.com/chrisaj5/IRIS-Model-Files). Near the top is a horizontal bar with the following links: "# commits", "# branches", "# releases", and "# contributors". Click on "# branches", locate **newfeature**, and then click on the garbage can icon to its right.
+* Delete the **newfeature** branch in the team copy of the repo to minimize clutter. Navigate to the [main repository page](https://github.com/tmtsoftware/IRIS-Model-Files). Near the top is a horizontal bar with the following links: "# commits", "# branches", "# releases", and "# contributors". Click on "# branches", locate **newfeature**, and then click on the garbage can icon to its right.
 * If you also wish to delete the branch in your local clone:
 ```
 $ git branch -D newfeature
