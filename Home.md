@@ -44,8 +44,8 @@ $ git clone git@github.com:chrisaj5/IRIS-Model-Files.git
 $ cd IRIS-Model-Files
 $ git remote add upstream https://github.com/tmt-icd/IRIS-Model-Files.git
 $ git remote -v
-origin	git@github.com:chrisaj5/IRIS-Model-Files.git (fetch)
-origin	git@github.com:chrisaj5/IRIS-Model-Files.git (push)
+origin	git@github.com:tmtsoftware/IRIS-Model-Files.git (fetch)
+origin	git@github.com:tmtsoftware/IRIS-Model-Files.git (push)
 upstream	https://github.com/tmt-icd/IRIS-Model-Files.git (fetch)
 upstream	https://github.com/tmt-icd/IRIS-Model-Files.git (push)
 ```
