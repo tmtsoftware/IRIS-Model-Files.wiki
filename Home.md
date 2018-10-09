@@ -1,3 +1,8 @@
+# WIKI PAGE DEPRECATED
+
+For the correct current software documentation, please refer to https://github.com/tmtsoftware/IRISSoftware/ (and specifically `README.md` and links therein).
+
+
 # Welcome to the IRIS-Model-Files wiki!
 
 This repository is an IRIS team clone of the IRIS subsystem model files. Modifications should be approved internally via pull requests within this clone. Once completed, pull requests to the upstream TMT repository are used to release changes. For details of the branch structure and workflow, see [development workflow](#development-workflow). It is also worth reading over the [Workflow for ICD Framework Documents](https://github.com/tmt-icd/ICD-Model-Files/blob/master/Workflow.md), which describes the relationship between model files and the Framework Documents that are written in Word.
